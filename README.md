@@ -1,23 +1,21 @@
 # Campus Navigator – Ứng dụng chỉ đường trong khuôn viên trường
 
-Tiểu luận môn **Cấu trúc dữ liệu và Giải thuật** – Trường Đại học Kinh tế TP.HCM (UEH)
+Tiểu luận môn **Cấu trúc dữ liệu và Giải thuật** – Trường Đại học Kinh tế TP.HCM 
 Giảng viên: TS. Nguyễn Thành Huy · Ngôn ngữ: C#
 
 ## 1. Bài toán
-Bản đồ khuôn viên trường gồm nhiều địa điểm (cổng, tòa nhà, thư viện, căng tin…) nối với nhau bằng các đường đi.
+Bản đồ khuôn viên trường gồm nhiều địa điểm như cổng, tòa nhà, thư viện, căng tin nối với nhau bằng các đường đi.
 Chương trình giúp người dùng:
 - tìm đường đi **ít chặng nhất** giữa hai địa điểm, và thông báo khi **không có đường đi**;
 - so sánh cách tìm đường của BFS và DFS;
 - tra cứu địa điểm theo tên;
 - quay lại các lần tìm kiếm trước.
 
-- **Đầu vào:** file bản đồ `data/map.txt` (xem mục 6); điểm xuất phát và điểm đến do người dùng nhập (tên hoặc mã số).
+- **Đầu vào:** file bản đồ `data/map.txt` ; điểm xuất phát và điểm đến do người dùng nhập (tên hoặc mã số).
 - **Đầu ra:** đường đi, số chặng, tổng khoảng cách (mét).
 - **Ràng buộc:** các đường đi hai chiều; mã địa điểm từ 0 đến n−1; khoảng cách là số nguyên không âm.
 
-## 2. Cấu trúc dữ liệu và thuật toán (theo slide của thầy)
-| Buổi | Nội dung | Dùng ở đâu |
-|---|---|---|
+## 2. Cấu trúc dữ liệu và thuật toán 
 | Buổi 6 – Cây và đồ thị | Đồ thị biểu diễn bằng danh sách kề `List<int>[]`; BFS, DFS (đệ quy và lặp), đếm thành phần liên thông | Tìm đường, so sánh BFS và DFS |
 | Buổi 3 – Stack & Queue | `Queue<int>` cho BFS; `Stack<int>` cho DFS lặp; `Stack<string>` cho lịch sử "Quay lại" | BFS, DFS lặp, nút Quay lại |
 | Buổi 4 – Tìm kiếm | Tìm tuần tự và tìm nhị phân trên danh sách tên đã sắp xếp | Tra cứu địa điểm |
@@ -79,9 +77,9 @@ Gồm các trường hợp thông thường, trường hợp biên (điểm đ�
 ## 9. Thành viên và phân công
 | Thành viên | MSSV | Phần việc |
 |---|---|---|
-| Hoàng Quân (nhóm trưởng) | [điền MSSV] | Điều phối, `Program.cs`, Stack lịch sử, README, slide, báo cáo mục 1, 2, 9 |
-| Trinh Nguyễn | [điền MSSV] | BFS, DFS, đếm thành phần liên thông; báo cáo mục 3–6 phần đồ thị |
-| Tấn Phát | [điền MSSV] | Tìm tuần tự, tìm nhị phân, kiểm thử, thực nghiệm; báo cáo mục 3–6 phần tìm kiếm, mục 7, 8 |
+| Phan Hoàng Quân | 31251021642 | Điều phối, `Program.cs`, Stack lịch sử, README, slide, báo cáo mục 1, 2, 9 |
+| Nguyễn Kim Trinh | 33254020126 | BFS, DFS, đếm thành phần liên thông; báo cáo mục 3–6 phần đồ thị |
+| Nguyễn Tấn Phát |35253020259 | Tìm tuần tự, tìm nhị phân, kiểm thử, thực nghiệm; báo cáo mục 3–6 phần tìm kiếm, mục 7, 8 |
 
 Lịch sử đóng góp của từng người xem ở tab **Commits** của repo.
 
