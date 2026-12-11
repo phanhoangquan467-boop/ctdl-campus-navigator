@@ -16,6 +16,7 @@ Chương trình giúp người dùng:
 - **Ràng buộc:** các đường đi hai chiều; mã địa điểm từ 0 đến n−1; khoảng cách là số nguyên không âm.
 
 ## 2. Cấu trúc dữ liệu và thuật toán 
+|---|---|---|
 | Buổi 6 – Cây và đồ thị | Đồ thị biểu diễn bằng danh sách kề `List<int>[]`; BFS, DFS (đệ quy và lặp), đếm thành phần liên thông | Tìm đường, so sánh BFS và DFS |
 | Buổi 3 – Stack & Queue | `Queue<int>` cho BFS; `Stack<int>` cho DFS lặp; `Stack<string>` cho lịch sử "Quay lại" | BFS, DFS lặp, nút Quay lại |
 | Buổi 4 – Tìm kiếm | Tìm tuần tự và tìm nhị phân trên danh sách tên đã sắp xếp | Tra cứu địa điểm |
