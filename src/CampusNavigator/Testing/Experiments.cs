@@ -14,17 +14,60 @@ namespace CampusNavigator
             ThucNghiemDoThi();
         }
 
-        // Bảng so sánh giống slide Buổi 4: n = 100 000, 200 000, 400 000, 800 000, 1 600 000
+        // Thực nghiệm đo thời gian tìm kiếm tuần tự và nhị phân trên mảng tên địa điểm lớn.
         static void ThucNghiemTimKiem()
         {
-            // TODO (Phát):
-            //  1. Với mỗi n: tạo mảng tên đã sắp xếp, ví dụ names[i] = "P" + i.ToString("D8")
-            //     (thêm số 0 phía trước thì sắp xếp theo chữ cái cũng đúng thứ tự số).
-            //  2. Chọn khoảng 200..1000 khóa ngẫu nhiên (cố định Random(12345) để lần nào cũng giống nhau).
-            //  3. Đo bằng Stopwatch: tổng thời gian tìm tuần tự và tìm nhị phân cho cùng các khóa.
-            //       var sw = Stopwatch.StartNew(); ... sw.Stop(); sw.Elapsed.TotalMilliseconds
-            //  4. In bảng: n | tuần tự (ms) | nhị phân (ms). Chép bảng vào báo cáo và nhận xét.
-            throw new NotImplementedException("Phát: viết thực nghiệm tìm kiếm ở đây");
+            // Các kích thước mảng cần thử nghiệm
+            int[] sizes = new int[] { 100_000, 200_000, 400_000, 800_000, 1_600_000 };
+
+            // Số lượng khóa ngẫu nhiên cần tìm kiếm
+            int numKeys = 500;
+
+            //Cố định Random để lần nào cũng giống nhau
+            Random rand = new Random(12345);
+
+            // Thực hiện thử nghiệm cho từng kích thước mảng
+            foreach (int n in sizes)
+            {
+                //1. Tạo mảng tên đã sắp xếp
+                string[] names = new string[n];
+                for (int i = 0; i < n; i++)
+                {
+                    names[i] = "P" + i.ToString("D8");
+                }
+
+                //2. Chọn các khóa ngẫu nhiên
+                string[] keys = new string[numKeys];
+                for (int i = 0; i < numKeys; i++)
+                {
+                    int randomIndex = rand.Next(n);
+                    keys[i] = names[randomIndex];
+                }
+
+                // Chạy thử để tránh ảnh hưởng của JIT
+                PlaceSearch.SequentialSearch(names, keys[0]);
+                PlaceSearch.BinarySearch(names, keys[0]);
+
+                //3. Đo thời gian tìm kiếm tuần tự
+                Stopwatch sw = Stopwatch.StartNew();
+                for (int i = 0; i < numKeys; i++)
+                {
+                    PlaceSearch.SequentialSearch(names, keys[i]);
+                }
+                sw.Stop();
+                double thoiGianTuanTu = sw.Elapsed.TotalMilliseconds;
+
+                //4. Đo thời gian tìm kiếm nhị phân
+                sw.Restart();
+                for (int i = 0; i < numKeys; i++)
+                {
+                    PlaceSearch.BinarySearch(names, keys[i]);
+                }
+                sw.Stop();
+                double thoiGianNhiPhan = sw.Elapsed.TotalMilliseconds;
+
+                Console.WriteLine($"n = {n} | tuần tự: {thoiGianTuanTu} ms | nhị phân: {thoiGianNhiPhan} ms");
+            }
         }
 
         // So sánh BFS và DFS trên đồ thị lớn

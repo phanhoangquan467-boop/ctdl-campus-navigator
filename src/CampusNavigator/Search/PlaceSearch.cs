@@ -2,9 +2,6 @@ using System;
 
 namespace CampusNavigator
 {
-    // PHẦN CỦA: Tấn Phát (Buổi 4: Giải thuật tìm kiếm)
-    // Slide viết cho mảng int; ở đây mảng là tên địa điểm (string), nên mọi phép so sánh
-    // đi qua hàm Compare bên dưới (thay cho ==, <, > của số nguyên).
     static class PlaceSearch
     {
         // Hàm so sánh dùng chung (không phân biệt hoa thường).
@@ -15,29 +12,67 @@ namespace CampusNavigator
             return string.Compare(x, y, StringComparison.OrdinalIgnoreCase);
         }
 
-        // Slide "Cài đặt tìm tuần tự": trả về chỉ số đầu tiên của key trong a, hoặc -1.
-        // Dùng cho mảng BẤT KỲ (không cần sắp xếp).
+        /*
+        - Hàm tìm kiếm tuần tự (Sequential Search) theo tên (Không cần sắp xếp).
+        - Tham số:
+            + a: Mảng chứa các tên địa điểm.
+            + key: Tên địa điểm cần tìm kiếm.
+        */
         public static int SequentialSearch(string[] a, string key)
         {
-            // TODO: làm theo slide "Cài đặt tìm tuần tự", thay a[i] == key bằng Compare(a[i], key) == 0
-            throw new NotImplementedException("Phát: viết SequentialSearch ở đây");
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (Compare(a[i], key) == 0) // Nếu tìm thấy a, trả về chỉ số của nó
+                {
+                    return i;
+                }
+            }
+            return -1;
         }
 
-        // Slide "Cài đặt tìm nhị phân": a PHẢI đã sắp xếp tăng dần theo Compare.
-        // Trả về chỉ số của key trong a, hoặc -1.
+        /*
+        - Hàm tìm kiếm nhị phân (Binary Search) theo tên.
+        - Tham số:
+            + a: Mảng chứa các tên địa điểm đã được sắp xếp.
+            + key: Tên địa điểm cần tìm kiếm.
+
+        */
         public static int BinarySearch(string[] a, string key)
         {
-            // TODO: làm theo slide, dùng left, right, mid = left + (right - left) / 2
-            //       và c = Compare(key, a[mid]) để quyết định đi trái hay phải.
-            throw new NotImplementedException("Phát: viết BinarySearch ở đây");
+            int left = 0;
+            int right = a.Length - 1;
+
+            while (left <= right)
+            {
+                int mid = left + (right - left) / 2; // Chia mảngt thành hai nửa
+                if (Compare(a[mid], key) == 0) // Nếu tìm thấy key, trả về chỉ số của nó
+                {
+                    return mid;
+                }
+                if (Compare(key, a[mid]) < 0) // Nếu key nhỏ hơn giá trị ở giữa, tìm kiếm ở nửa trái
+                { right = mid - 1; }
+                else // Nếu key lớn hơn giá trị ở giữa, tìm kiếm ở nửa phải
+                { left = mid + 1; }
+            }
+            return -1;
         }
 
-        // (Tùy chọn) Slide "Cài đặt với lính canh": a có n + 1 ô, ô cuối dùng làm lính canh.
-        // Nếu làm thì thêm vào bảng so sánh thời gian để có 3 phương án.
+        /*
+        - Hàm tìm kiếm tuần tự có lính canh (Sentinel Search) theo tên.
+        - Tham số:
+            + a: Mảng chứa các tên địa điểm.
+            + n: Số lượng phần tử thực tế trong mảng (không tính phần tử lính canh).
+            + key: Tên địa điểm cần tìm kiếm.
+        */
         public static int SentinelSearch(string[] a, int n, string key)
         {
-            // TODO (tùy chọn)
-            throw new NotImplementedException("Phát: (tùy chọn) viết SentinelSearch ở đây");
+            a[n] = key; // Đặt lính canh ở cuối mảng
+            int i = 0;
+            while (Compare(a[i], key) != 0) // Tìm kiếm tuần tự
+            {
+                i++;
+            }
+            return (i < n) ? i : -1; // Nếu tìm thấy trong n phần tử đầu, trả về chỉ số, ngược lại trả về -1
         }
     }
 }

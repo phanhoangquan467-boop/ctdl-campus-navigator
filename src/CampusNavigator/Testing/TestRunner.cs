@@ -65,22 +65,104 @@ namespace CampusNavigator
 
             // ---------- Phần 2: Tìm kiếm (Phát viết thêm) - 2 test MẪU ----------
             Console.WriteLine("Tìm kiếm (Buổi 4):");
-            Run("Tìm tuần tự: tìm thấy \"Thư viện\"", () =>
+            // 1. Tìm tuần tự: tìm thấy "Thư viện"
+            Run("1. Tìm tuần tự: tìm thấy \"Thư viện\"", () =>
             {
                 int pos = PlaceSearch.SequentialSearch(g.Names, "Thư viện");
                 return pos >= 0 && g.Names[pos] == "Thư viện";
             });
-            Run("Tìm nhị phân: gõ \"THƯ VIỆN\" (khác hoa thường) vẫn tìm thấy", () =>
+
+            //2. Tìm nhị phân: gõ "THƯ VIỆN" (khác hoa thường) vẫn tìm thấy
+            Run("2. Tìm nhị phân: gõ \"THƯ VIỆN\" (khác hoa thường) vẫn tìm thấy", () =>
             {
                 int pos = PlaceSearch.BinarySearch(dir.SortedNames, "THƯ VIỆN");
                 return pos >= 0 && g.Names[dir.SortedIds[pos]] == "Thư viện";
             });
-            // TODO (Phát) - thêm các test sau, mỗi test viết bằng Run(...) giống 2 test mẫu ở trên:
-            //   - Tìm tuần tự: tên không tồn tại -> -1
-            //   - Tìm nhị phân: tên không tồn tại -> -1
-            //   - Tìm nhị phân: với MỌI tên trong g.Names, kết quả khớp với Array.BinarySearch / tìm tuần tự (đối chiếu)
-            //   - Trường hợp biên: mảng rỗng, mảng 1 phần tử, tên đầu tiên và tên cuối cùng của danh sách đã sắp xếp
-            //   - (nếu làm lính canh) SentinelSearch cho kết quả giống SequentialSearch
+
+            //3. Tìm kiếm tuần tự: tên không tồn tại -> -1
+            Run("3. Tìm tuần tự: Tên không tồn tại ", () =>
+            {
+                int pos = PlaceSearch.SequentialSearch(g.Names, "Không tồn tại");
+                return pos == -1;
+            });
+
+            //4. Tìm kiếm nhị phân: tên không tồn tại -> -1
+            Run("4. Tìm nhị phân: Tên không tồn tại ", () =>
+            {
+                int pos = PlaceSearch.BinarySearch(dir.SortedNames, "Không tồn tại");
+                return pos == -1;
+            });
+
+            //5. Tìm kiếm nhị phân: với MỌI tên trong g.Names, kết quả khớp với Array.BinarySearch / tìm tuần tự (đối chiếu)
+            Run("5. Tìm nhị phân: Kết quả khớp với Array.BinarySearch / tìm tuần tự", () =>
+            {
+                for (int i = 0; i < g.N; i++)
+                {
+                    string name = g.Names[i];
+                    int pos1 = PlaceSearch.BinarySearch(dir.SortedNames, name);
+                    int pos2 = Array.BinarySearch(dir.SortedNames, name, StringComparer.OrdinalIgnoreCase);
+                    if (pos1 != pos2) return false; // kiểm tra với Array.BinarySearch
+                    if (PlaceSearch.SequentialSearch(g.Names, name) != Array.IndexOf(g.Names, name)) return false; // kiểm tra với tìm tuần tự
+                }
+                return true;
+            });
+
+            //6. Trường hợp biên: mảng rỗng, mảng 1 phần tử, tên đầu tiên và tên cuối cùng của danh sách đã sắp xếp
+            Run("6. Tìm nhị phân: Mảng rỗng", () =>
+            {
+                string[] a = new string[0];
+                int pos = PlaceSearch.BinarySearch(a, "Bất kỳ");
+                return pos == -1;
+            });
+
+            //7. Trường hợp biên: mảng 1 phần tử, tìm đúng phần tử
+            Run("7. Tìm nhị phân: Mảng 1 phần tử, tìm đúng phần tử", () =>
+            {
+                string[] a = new string[] { "Nhà hát" };
+                int pos = PlaceSearch.BinarySearch(a, "Nhà hát");
+                return pos == 0;
+            });
+
+            //8. Trường hợp biên: mảng 1 phần tử, tìm phần tử không tồn tại
+            Run("8. Tìm nhị phân: Mảng 1 phần tử, tìm phần tử không tồn tại", () =>
+            {
+                string[] a = new string[] { "a" };
+                int pos = PlaceSearch.BinarySearch(a, "b");
+                return pos == -1;
+            });
+
+            //9. Trường hợp biên: tìm tên đầu tiên của danh sách đã sắp xếp
+            Run("9. Tìm nhị phân: Tìm tên đầu tiên của danh sách đã sắp xếp", () =>
+            {
+                string firstName = dir.SortedNames[0];
+                int pos = PlaceSearch.BinarySearch(dir.SortedNames, firstName);
+                return pos >= 0 && PlaceSearch.Compare(dir.SortedNames[pos], firstName) == 0;
+            });
+
+            //10. Trường hợp biên: tìm tên cuối cùng của danh sách đã sắp xếp
+            Run("10. Tìm nhị phân: Tìm tên cuối cùng của danh sách đã sắp xếp", () =>
+            {
+                string lastName = dir.SortedNames[dir.SortedNames.Length - 1];
+                int pos = PlaceSearch.BinarySearch(dir.SortedNames, lastName);
+                return pos >= 0 && PlaceSearch.Compare(dir.SortedNames[pos], lastName) == 0;
+            });
+
+            //11. (Tìm kiếm lính canh) SentinelSearch cho kết quả giống SequentialSearch
+            Run("11. Tìm kiếm lính canh: Kết quả giống tìm kiếm tuần tự", () =>
+            {
+                int n = g.Names.Length;
+                string[] a = new string[n + 1]; // +1 cho phần tử lính canh
+                Array.Copy(g.Names, a, n);// copy n phần tử đầu
+                for (int i = 0; i < n; i++)
+                {
+                    string key = g.Names[i];
+                    int pos1 = PlaceSearch.SequentialSearch(g.Names, key);
+                    int pos2 = PlaceSearch.SentinelSearch(a, n, key);
+                    if (pos1 != pos2) return false;
+                }
+                return true;
+            });
+
 
             // ---------- Phần 3: Đồ thị (Phát kiểm thử code của Trinh) - 2 test MẪU ----------
             Console.WriteLine("Đồ thị (Buổi 6):");
