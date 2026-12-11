@@ -86,7 +86,7 @@ Gồm các trường hợp thông thường, trường hợp biên (điểm đ�
 Lịch sử đóng góp của từng người xem ở tab **Commits** của repo.
 
 ## 10. Khai báo sử dụng AI
-Nhóm đã sử dụng [tên công cụ] để [mục đích]. Nội dung được hỗ trợ gồm [mô tả]. Nhóm đã kiểm chứng bằng [cách kiểm chứng] và chịu trách nhiệm về tính đúng đắn của toàn bộ báo cáo, mã nguồn và kết quả kiểm thử.
+Nhóm đã sử dụng Claude AI để tham khảo code và tạo ý tưởng thực tiễn. Nội dung được hỗ trợ gồm khung dàn ý README và khung CODE cũng như SCRIPT để thuyết trình. Nhóm đã kiểm chứng bằng chạy tay các thuật toán và đưa ra kết luận chính xác và chịu trách nhiệm về tính đúng đắn của toàn bộ báo cáo, mã nguồn và kết quả kiểm thử.
 
 ## 11. Tài liệu tham khảo
 - TS. Nguyễn Thành Huy, slide bài giảng môn Cấu trúc dữ liệu và Giải thuật, UEH: Buổi 3 (Stack & Queue), Buổi 4 (Giải thuật tìm kiếm), Buổi 6 (Cây và đồ thị).
