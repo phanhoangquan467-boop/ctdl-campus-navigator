@@ -1,0 +1,41 @@
+# BẢN ĐỒ KHUÔN VIÊN TRƯỜNG (dữ liệu mô phỏng, nhóm có thể đổi tên cho đúng thực tế)
+# Dòng đầu: n m   (n = số địa điểm, m = số đường đi)
+# Tiếp theo n dòng: mã tên          (mã từ 0 đến n-1, tên có thể có dấu cách)
+# Tiếp theo m dòng: u v khoảng_cách (đường đi hai chiều nối u và v, đơn vị mét)
+16 20
+0 Cổng chính
+1 Bãi gửi xe
+2 Tòa nhà A
+3 Tòa nhà B
+4 Tòa nhà C
+5 Thư viện
+6 Căng tin
+7 Sân trung tâm
+8 Phòng y tế
+9 Ký túc xá
+10 Hội trường
+11 Phòng thí nghiệm
+12 Cổng phụ
+13 Sân thể thao
+14 Nhà thi đấu
+15 Sân bóng
+0 1 50
+0 7 120
+1 6 90
+6 7 40
+7 2 60
+7 3 70
+7 5 80
+2 3 50
+3 4 45
+4 11 60
+4 10 100
+5 10 70
+5 8 55
+6 8 100
+8 9 150
+10 9 130
+9 12 80
+9 13 90
+12 13 110
+14 15 70

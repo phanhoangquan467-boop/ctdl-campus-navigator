@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>CampusNavigator</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Sao chép file dữ liệu bản đồ cạnh file chạy để chương trình tìm thấy -->
+    <None Include="..\..\data\map.txt" Link="data\map.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
