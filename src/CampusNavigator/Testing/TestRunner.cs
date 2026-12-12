@@ -43,27 +43,27 @@ namespace CampusNavigator
 
             // ---------- Phần 1: Stack "Quay lại" (Quân) - ĐÃ VIẾT XONG ----------
             Console.WriteLine("Stack lịch sử (Buổi 3):");
-            Run("Stack rỗng: Back() trả về null", () => new BackHistory().Back() == null);
-            Run("Stack 1 phần tử: Push rồi Back() trả đúng, sau đó rỗng", () =>
+            Run("1. Stack rỗng: Back() trả về null", () => new BackHistory().Back() == null);
+            Run("2. Stack 1 phần tử: Push rồi Back() trả đúng, sau đó rỗng", () =>
             {
                 var h = new BackHistory();
                 h.Push("A");
                 return h.Back() == "A" && h.Count == 0;
             });
-            Run("Stack nhiều phần tử: lấy ra theo thứ tự LIFO (C, B, A)", () =>
+            Run("3. Stack nhiều phần tử: lấy ra theo thứ tự LIFO (C, B, A)", () =>
             {
                 var h = new BackHistory();
                 h.Push("A"); h.Push("B"); h.Push("C");
                 return h.Back() == "C" && h.Back() == "B" && h.Back() == "A" && h.Back() == null;
             });
-            Run("Peek không xóa phần tử: Count không đổi", () =>
+            Run("4. Peek không xóa phần tử: Count không đổi", () =>
             {
                 var h = new BackHistory();
                 h.Push("A"); h.Push("B");
                 return h.PeekLast() == "B" && h.Count == 2;
             });
 
-            // ---------- Phần 2: Tìm kiếm (Phát viết thêm) - 2 test MẪU ----------
+            // ---------- Phần 2: Tìm kiếm (Phát viết thêm) ----------
             Console.WriteLine("Tìm kiếm (Buổi 4):");
             // 1. Tìm tuần tự: tìm thấy "Thư viện"
             Run("1. Tìm tuần tự: tìm thấy \"Thư viện\"", () =>
@@ -165,8 +165,9 @@ namespace CampusNavigator
 
 
             // ---------- Phần 3: Đồ thị (Phát kiểm thử code của Trinh) - 2 test MẪU ----------
+            // 1. BFS: Cổng chính -> Ký túc xá (đúng 4 chặng)
             Console.WriteLine("Đồ thị (Buổi 6):");
-            Run("BFS: Cổng chính -> Ký túc xá cần đúng 4 chặng", () =>
+            Run("1. BFS: Cổng chính -> Ký túc xá cần đúng 4 chặng", () =>
             {
                 int s = Id(g, "Cổng chính"), t = Id(g, "Ký túc xá");
                 var par = new int[g.N];
@@ -174,7 +175,9 @@ namespace CampusNavigator
                 int[] dist = GraphAlgorithms.BFS(g.Adj, s, par);
                 return dist[t] == 4;
             });
-            Run("BFS: Cổng chính -> Nhà thi đấu không có đường (dist = -1, đường đi rỗng)", () =>
+
+            //2. BFS: Cổng chính -> Nhà thi đấu không có đường (dist = -1, đường đi rỗng)
+            Run("2. BFS: Cổng chính -> Nhà thi đấu không có đường (dist = -1, đường đi rỗng)", () =>
             {
                 int s = Id(g, "Cổng chính"), t = Id(g, "Nhà thi đấu");
                 var par = new int[g.N];
@@ -190,6 +193,62 @@ namespace CampusNavigator
             //       BFS và DFSLap phải chạy được. KHÔNG gọi DFS đệ quy trên đồ thị này: tràn ngăn xếp sẽ làm
             //       cả chương trình dừng đột ngột (slide Buổi 6 có cảnh báo). Chỉ nêu điều này trong báo cáo.
 
+            //3. BFS: điểm đầu trùng điểm cuối -> đường đi chỉ có 1 đỉnh, 0 chặng
+            Run("3. BFS: điểm đầu trùng điểm cuối -> đường đi chỉ có 1 đỉnh, 0 chặng", () =>
+            {
+                int s = Id(g, "Cổng chính"), t = s;
+                var par = new int[g.N];
+                Array.Fill(par, -1);
+                int[] dist = GraphAlgorithms.BFS(g.Adj, s, par);//
+                var duongDi = GraphAlgorithms.DuongDi(par, s, t);
+                return dist[t] == 0 && duongDi.Count == 1 && duongDi[0] == s;
+            });
+
+            //4. DFS đệ quy và DFS lặp (Stack) cùng tới được CÙNG tập đỉnh từ một đỉnh xuất phát
+            Run("4. DFS: DFS đệ quy và DFS lặp tới cùng tập đỉnh từ 1 đỉnh xuất phát", () =>
+            {
+                int s = Id(g, "Cổng chính");
+                var par = new int[g.N];
+                Array.Fill(par, -1);
+                var deQuy = new bool[g.N];
+                var lap = new bool[g.N];
+                GraphAlgorithms.DFS(g.Adj, s, deQuy, par);
+                Array.Fill(par, -1);
+                GraphAlgorithms.DFSLap(g.Adj, s, lap, par);
+                for (int v = 0; v < g.N; v++)
+                    if (deQuy[v] != lap[v]) return false;
+                return deQuy[s] && !deQuy[Id(g, "Nhà thi đấu")];
+            });
+
+            //5. DemThanhPhan trên bản đồ mẫu = 2;
+            Run("5. DemThanhPhan: bản đồ mẫu = 2", () =>
+            {
+                return GraphAlgorithms.DemThanhPhan(g.Adj) == 2;
+            });
+
+            //6. DEMTHANHPHAN: đồ thị chỉ có 1 đỉnh = 1
+            Run("6. DemThanhPhan: đồ thị chỉ có 1 đỉnh = 1", () =>
+            {
+                var g1 = new CampusGraph(1);
+                int soThanhPhan1 = GraphAlgorithms.DemThanhPhan(g1.Adj);
+                return soThanhPhan1 == 1;
+            });
+
+            //7. DỮ LIỆU LỚN: đồ thị đường thẳng 100 000 đỉnh (new CampusGraph(100000), nối i với i+1 bằng ThemCanh):
+            Run("7. Dữ liệu lớn: đường thẳng 100 000 đỉnh (BFS, DFS lặp)", () =>
+            {
+                int n = 100_000;
+                var lon = new CampusGraph(n);
+                for (int i = 0; i + 1 < n; i++) lon.ThemCanh(i, i + 1, 1);
+                var par = new int[n];
+                Array.Fill(par, -1);
+                int[] dist = GraphAlgorithms.BFS(lon.Adj, 0, par);
+                if (dist[n - 1] != n - 1 || GraphAlgorithms.DuongDi(par, 0, n - 1).Count != n) return false;
+                Array.Fill(par, -1);
+                var daTham = new bool[n];
+                GraphAlgorithms.DFSLap(lon.Adj, 0, daTham, par);
+                return Array.IndexOf(daTham, false) == -1 && GraphAlgorithms.DuongDi(par, 0, n - 1).Count == n;
+            });
             Console.WriteLine();
             Console.WriteLine("Kết quả: " + dat + " đạt, " + sai + " sai, " + chuaCai + " chưa cài đặt");
             Console.WriteLine("(Yêu cầu của thầy: tối thiểu 10 test case, có trường hợp thường, trường hợp biên và dữ liệu lớn)");

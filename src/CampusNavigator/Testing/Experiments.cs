@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace CampusNavigator
@@ -73,11 +74,75 @@ namespace CampusNavigator
         // So sánh BFS và DFS trên đồ thị lớn
         static void ThucNghiemDoThi()
         {
-            // TODO (Phát, sau khi Trinh viết xong BFS và DFS):
-            //  - Tạo đồ thị ngẫu nhiên n = 100 000 đỉnh, khoảng 300 000 cạnh (Random(12345)), dùng ThemCanh.
-            //  - Đo thời gian BFS và DFSLap (không dùng DFS đệ quy vì có thể tràn ngăn xếp).
-            //  - So sánh độ dài đường đi s -> t mà BFS và DFS tìm được (BFS luôn ít cạnh nhất).
-            throw new NotImplementedException("Phát: viết thực nghiệm đồ thị ở đây");
+
+            const int n = 100_000; // số đỉnh
+            const int m = 300_000; // số cạnh
+            const int soLuot = 20; // số lượt lặp để đo thời gian trung bình
+
+            var rnd = new Random(12345);
+            var g = new CampusGraph(n);
+            for (int k = 0; k < m; k++)
+            {
+                int u = rnd.Next(n);
+                int v = rnd.Next(n);
+                g.ThemCanh(u, v, 1);
+            }
+
+            int s = 0; // đỉnh xuất phát
+            int t = n - 1; // đỉnh đích
+            var partBFS = new int[n];
+            var partDFS = new int[n];
+
+            // Định nghĩa các hành động cho BFS và DFS
+            Action bfs = () =>
+            {
+                Array.Fill(partBFS, -1);
+                GraphAlgorithms.BFS(g.Adj, s, partBFS);
+            };
+            Action dfs = () =>
+            {
+                Array.Fill(partDFS, -1);
+                GraphAlgorithms.DFSLap(g.Adj, s, new bool[n], partDFS);
+            };
+
+            // Chạy thử để tránh ảnh hưởng của JIT
+            bfs();
+            dfs();
+
+            Stopwatch sw = Stopwatch.StartNew();
+            // Đo thời gian trung bình của BFS
+            for (int l = 0; l < soLuot; l++)
+            {
+                bfs();
+            }
+            sw.Stop();
+            double thoiGianBFS = sw.Elapsed.TotalMilliseconds / soLuot;
+            sw.Restart();
+            // Đo thời gian trung bình của DFS
+            for (int l = 0; l < soLuot; l++)
+            {
+                dfs();
+            }
+            sw.Stop();
+            double thoiGianDFS = sw.Elapsed.TotalMilliseconds / soLuot;
+
+            // So sánh độ dài đường đi từ s đến t mà BFS và DFS tìm được
+            List<int> doDaiBFS = GraphAlgorithms.DuongDi(partBFS, s, t);
+            List<int> doDaiDFS = GraphAlgorithms.DuongDi(partDFS, s, t);
+            if (doDaiBFS.Count > 0 && doDaiDFS.Count > 0)
+            {
+                Console.WriteLine(
+                    $"Độ dài đường đi từ {s} đến {t}: " +
+                    $"BFS: {doDaiBFS.Count - 1} chặng | " +
+                    $"DFS: {doDaiDFS.Count - 1} chặng"
+                );
+            }
+            else
+            {
+                Console.WriteLine($"Không tìm thấy đường đi từ {s} đến {t} bằng BFS hoặc DFS.");
+            }
+
+            Console.WriteLine($"Thời gian trung bình: BFS: {thoiGianBFS:F2} ms | DFS: {thoiGianDFS:F2} ms");
         }
     }
 }
