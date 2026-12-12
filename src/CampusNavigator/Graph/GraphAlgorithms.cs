@@ -36,7 +36,7 @@ namespace CampusNavigator
             }
             return dist;
 
-            throw new NotImplementedException("Trinh: viết BFS ở đây");
+           
         }
 
         // ------------------------------------------------------------------
@@ -65,7 +65,7 @@ namespace CampusNavigator
             path.Reverse(); // Đảo ngược để được thứ tự s -> ... -> t
             return path;
 
-            throw new NotImplementedException("Trinh: viết DuongDi ở đây");
+           
         }
 
         // ------------------------------------------------------------------
@@ -85,7 +85,7 @@ namespace CampusNavigator
                 }
             }
 
-            throw new NotImplementedException("Trinh: viết DFS đệ quy ở đây");
+           
         }
 
         // ------------------------------------------------------------------
@@ -95,7 +95,6 @@ namespace CampusNavigator
         //    rồi với mỗi v kề u chưa thăm: par[v] = u; Push(v).
         // ------------------------------------------------------------------
         public static void DFSLap(List<int>[] g, int s, bool[] daTham, int[] par)
-            public static void DFSLap(List<int>[] g, int s, bool[] daTham, int[] par)
         {
             var st = new Stack<int>(); // Ngăn xếp LIFO (Buổi 3)
             st.Push(s);
@@ -113,13 +112,13 @@ namespace CampusNavigator
                     int v = g[u][i];
                     if (!daTham[v])
                     {
-                        if (par[v] == -1 && v != s) par[v] = u;
+                        par[v] = u;
                         st.Push(v);
                     }
                 }
             }
 
-            throw new NotImplementedException("Trinh: viết DFS lặp bằng Stack ở đây");
+           
         }
 
         // ------------------------------------------------------------------
@@ -144,7 +143,7 @@ namespace CampusNavigator
                 }
             }
             return dem;
-            throw new NotImplementedException("Trinh: viết DemThanhPhan ở đây");
+           
         }
     }
 }
