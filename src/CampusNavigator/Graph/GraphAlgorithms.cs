@@ -16,8 +16,26 @@ namespace CampusNavigator
         // ------------------------------------------------------------------
         public static int[] BFS(List<int>[] g, int s, int[] par)
         {
-            // TODO: làm theo slide "Cài đặt BFS" (dùng Queue<int> - Buổi 3),
-            //       thêm một dòng par[v] = u; khi đưa v vào hàng đợi.
+            var dist = new int[g.Length];
+            Array.Fill(dist, -1); // dist[v] = -1 nghĩa là chưa thăm
+
+            var q = new Queue<int>(); // Hàng đợi FIFO (Buổi 3)
+            dist[s] = 0;
+            q.Enqueue(s);
+
+            while (q.Count > 0)
+            {
+                int u = q.Dequeue();
+                foreach (int v in g[u])
+                {
+                    if (dist[v] != -1) continue;
+                    dist[v] = dist[u] + 1;
+                    par[v] = u; // Lưu đỉnh cha để truy vết đường đi
+                    q.Enqueue(v);
+                }
+            }
+            return dist;
+
             throw new NotImplementedException("Trinh: viết BFS ở đây");
         }
 
@@ -29,7 +47,24 @@ namespace CampusNavigator
         // ------------------------------------------------------------------
         public static List<int> DuongDi(int[] par, int s, int t)
         {
-            // TODO
+            var path = new List<int>();
+            // Nếu đích t không phải là s và không có cha (chưa được thăm từ s)
+            if (s != t && par[t] == -1)
+                return path;
+
+            // Lần ngược từ t về s theo mảng par
+            for (int v = t; v != -1; v = par[v])
+            {
+                path.Add(v);
+            }
+
+            // Kiểm tra xem điểm bắt đầu lần ngược có đúng là s không
+            if (path.Count == 0 || path[path.Count - 1] != s)
+                return new List<int>();
+
+            path.Reverse(); // Đảo ngược để được thứ tự s -> ... -> t
+            return path;
+
             throw new NotImplementedException("Trinh: viết DuongDi ở đây");
         }
 
@@ -38,9 +73,18 @@ namespace CampusNavigator
         //    Khi thăm v từ u lần đầu: par[v] = u.
         //    Người gọi khai báo daTham (false hết) và par (điền -1).
         // ------------------------------------------------------------------
-        public static void DFS(List<int>[] g, int u, bool[] daTham, int[] par)
+            public static void DFS(List<int>[] g, int u, bool[] daTham, int[] par)
         {
-            // TODO: giống slide, bỏ dòng Console.Write, thêm par[v] = u;
+            daTham[u] = true;
+            foreach (int v in g[u])
+            {
+                if (!daTham[v])
+                {
+                    par[v] = u;
+                    DFS(g, v, daTham, par);
+                }
+            }
+
             throw new NotImplementedException("Trinh: viết DFS đệ quy ở đây");
         }
 
@@ -51,8 +95,30 @@ namespace CampusNavigator
         //    rồi với mỗi v kề u chưa thăm: par[v] = u; Push(v).
         // ------------------------------------------------------------------
         public static void DFSLap(List<int>[] g, int s, bool[] daTham, int[] par)
+            public static void DFSLap(List<int>[] g, int s, bool[] daTham, int[] par)
         {
-            // TODO
+            var st = new Stack<int>(); // Ngăn xếp LIFO (Buổi 3)
+            st.Push(s);
+
+            while (st.Count > 0)
+            {
+                int u = st.Pop();
+                if (daTham[u]) continue;
+
+                daTham[u] = true;
+
+                // Duyệt ngược danh sách kề để thứ tự thăm giống hệt DFS đệ quy
+                for (int i = g[u].Count - 1; i >= 0; i--)
+                {
+                    int v = g[u][i];
+                    if (!daTham[v])
+                    {
+                        if (par[v] == -1 && v != s) par[v] = u;
+                        st.Push(v);
+                    }
+                }
+            }
+
             throw new NotImplementedException("Trinh: viết DFS lặp bằng Stack ở đây");
         }
 
@@ -62,7 +128,22 @@ namespace CampusNavigator
         // ------------------------------------------------------------------
         public static int DemThanhPhan(List<int>[] g)
         {
-            // TODO: giống slide (bỏ Console.Write/WriteLine); khai báo par cho DFS gọi vào.
+            int n = g.Length;
+            var daTham = new bool[n];
+            var par = new int[n];
+            Array.Fill(par, -1);
+
+            int dem = 0;
+            for (int u = 0; u < n; u++)
+            {
+                if (!daTham[u])
+                {
+                    dem++;
+                    // Có thể gọi DFS hoặc DFSLap đều được
+                    DFSLap(g, u, daTham, par);
+                }
+            }
+            return dem;
             throw new NotImplementedException("Trinh: viết DemThanhPhan ở đây");
         }
     }
