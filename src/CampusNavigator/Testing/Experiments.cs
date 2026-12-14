@@ -45,9 +45,15 @@ namespace CampusNavigator
                     keys[i] = names[randomIndex];
                 }
 
+                // Mảng riêng cho tìm kiếm lính canh: có thêm 1 ô cuối để đặt lính canh
+                // (làm trước khi bấm giờ để thời gian sao chép không bị tính vào kết quả)
+                string[] m = new string[n + 1];
+                Array.Copy(names, m, n);
+
                 // Chạy thử để tránh ảnh hưởng của JIT
                 PlaceSearch.SequentialSearch(names, keys[0]);
                 PlaceSearch.BinarySearch(names, keys[0]);
+                PlaceSearch.SentinelSearch(m, n, keys[0]);
 
                 //3. Đo thời gian tìm kiếm tuần tự
                 Stopwatch sw = Stopwatch.StartNew();
@@ -67,7 +73,16 @@ namespace CampusNavigator
                 sw.Stop();
                 double thoiGianNhiPhan = sw.Elapsed.TotalMilliseconds;
 
-                Console.WriteLine($"n = {n} | tuần tự: {thoiGianTuanTu} ms | nhị phân: {thoiGianNhiPhan} ms");
+                //5. Đo thời gian tìm kiếm tuần tự có lính canh
+                sw.Restart();
+                for (int i = 0; i < numKeys; i++)
+                {
+                    PlaceSearch.SentinelSearch(m, n, keys[i]);
+                }
+                sw.Stop();
+                double thoiGianLinhCanh = sw.Elapsed.TotalMilliseconds;
+
+                Console.WriteLine($"n = {n} | tuần tự: {thoiGianTuanTu} ms | nhị phân: {thoiGianNhiPhan} ms | lính canh: {thoiGianLinhCanh} ms");
             }
         }
 

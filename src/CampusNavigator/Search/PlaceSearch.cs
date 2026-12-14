@@ -22,7 +22,7 @@ namespace CampusNavigator
         {
             for (int i = 0; i < a.Length; i++)
             {
-                if (Compare(a[i], key) == 0) // Nếu tìm thấy a, trả về chỉ số của nó
+                if (Compare(a[i], key) == 0)
                 {
                     return i;
                 }
@@ -44,7 +44,7 @@ namespace CampusNavigator
 
             while (left <= right)
             {
-                int mid = left + (right - left) / 2; // Chia mảngt thành hai nửa
+                int mid = left + (right - left) / 2; // Chia mảng thành hai nửa
                 if (Compare(a[mid], key) == 0) // Nếu tìm thấy key, trả về chỉ số của nó
                 {
                     return mid;
