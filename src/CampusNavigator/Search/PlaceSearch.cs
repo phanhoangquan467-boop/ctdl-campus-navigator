@@ -4,19 +4,17 @@ namespace CampusNavigator
 {
     static class PlaceSearch
     {
-        // Hàm so sánh dùng chung (không phân biệt hoa thường).
+        // Hàm so sánh dùng chung 
         // Trả về 0 nếu bằng nhau, số âm nếu x đứng trước y, số dương nếu x đứng sau y.
-        // PlaceDirectory cũng sắp xếp theo đúng kiểu so sánh này.
         public static int Compare(string x, string y)
         {
             return string.Compare(x, y, StringComparison.OrdinalIgnoreCase);
         }
 
         /*
-        - Hàm tìm kiếm tuần tự (Sequential Search) theo tên (Không cần sắp xếp).
-        - Tham số:
-            + a: Mảng chứa các tên địa điểm.
-            + key: Tên địa điểm cần tìm kiếm.
+          Hàm tìm kiếm tuần tự theo tên với tham số
+            a là mảng chứa các tên địa điểm
+            key là tên địa điểm cần tìm kiếm
         */
         public static int SequentialSearch(string[] a, string key)
         {
@@ -31,10 +29,9 @@ namespace CampusNavigator
         }
 
         /*
-        - Hàm tìm kiếm nhị phân (Binary Search) theo tên.
-        - Tham số:
-            + a: Mảng chứa các tên địa điểm đã được sắp xếp.
-            + key: Tên địa điểm cần tìm kiếm.
+         Hàm tìm kiếm nhị phân theo tên với tham số
+             a là mảng chứa các tên địa điểm đã được sắp xếp.
+             key là tên địa điểm cần tìm kiếm.
 
         */
         public static int BinarySearch(string[] a, string key)
@@ -58,11 +55,10 @@ namespace CampusNavigator
         }
 
         /*
-        - Hàm tìm kiếm tuần tự có lính canh (Sentinel Search) theo tên.
-        - Tham số:
-            + a: Mảng chứa các tên địa điểm.
-            + n: Số lượng phần tử thực tế trong mảng (không tính phần tử lính canh).
-            + key: Tên địa điểm cần tìm kiếm.
+        - Hàm tìm kiếm tuần tự có lính canh theo tên với tham số
+             a là mảng chứa các tên địa điểm
+             n là số lượng phần tử thực tế trong mảng và không tính phần tử lính canh)
+             key là tên địa điểm cần tìm kiếm
         */
         public static int SentinelSearch(string[] a, int n, string key)
         {
