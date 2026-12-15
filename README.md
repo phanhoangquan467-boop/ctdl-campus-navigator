@@ -5,7 +5,7 @@ Giảng viên: TS. Nguyễn Thành Huy · Lớp học phần: 26C1INF50900706 �
 
 ## 1. Bài toán
 
-Bản đồ khuôn viên trường gồm nhiều địa điểm như cổng, tòa nhà, thư viện, căng tin,... nối với nhau bằng các đường đi hai chiều.
+Bản đồ khuôn viên trường gồm nhiều địa điểm như cổng, tòa nhà, thư viện, căng tin,... nối với nhau bằng các đường đi hai chiều
 Chương trình giúp người dùng:
 
 - tìm đường đi **ít chặng nhất** giữa hai địa điểm, và thông báo rõ ràng khi **không có đường đi**
