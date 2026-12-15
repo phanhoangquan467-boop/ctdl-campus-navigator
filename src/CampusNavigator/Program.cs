@@ -5,19 +5,15 @@ using System.Text;
 
 namespace CampusNavigator
 {
-    // PHẦN CỦA: Hoàng Quân - menu và demo
-    // Ứng dụng chỉ đường trong khuôn viên trường:
-    //   Cây và đồ thị (Buổi 6): BFS, DFS tìm đường    Stack & Queue (Buổi 3): Queue cho BFS, Stack cho DFS lặp và nút Quay lại
-    //   Tìm kiếm (Buổi 4): tra cứu địa điểm bằng tìm tuần tự và tìm nhị phân
     class Program
     {
-        static CampusGraph g = new CampusGraph(0);                      // bản đồ (danh sách kề)
+        static CampusGraph g = new CampusGraph(0);                      // bản đồ 
         static PlaceDirectory dir = new PlaceDirectory(new string[0]);  // tên đã sắp xếp cho tìm nhị phân
         static BackHistory history = new BackHistory();                 // Stack lịch sử tìm kiếm
 
         static void Main(string[] args)
         {
-            Console.OutputEncoding = Encoding.UTF8;   // để hiển thị tiếng Việt có dấu
+            Console.OutputEncoding = Encoding.UTF8;   
             Console.InputEncoding = Encoding.UTF8;
 
             string path = Path.Combine(AppContext.BaseDirectory, "data", "map.txt");
@@ -33,7 +29,7 @@ namespace CampusNavigator
                 return;
             }
 
-            // Chạy nhanh bằng tham số:  dotnet run -- demo | test | exp
+            // Chạy nhanh bằng tham số là dotnet run -- demo | test | exp
             if (args.Length > 0)
             {
                 string cmd = args[0];
@@ -98,13 +94,12 @@ namespace CampusNavigator
             }
             catch (NotImplementedException ex)
             {
-                // Các hàm của Trinh và Phát có thể chưa viết xong
                 Console.WriteLine("(!) Chức năng chưa được cài đặt: " + ex.Message);
             }
         }
 
         // ----------------------------------------------------------------
-        // Nhập địa điểm: gõ tên (tìm bằng tìm nhị phân) hoặc gõ mã số
+        // Nhập địa điểm: gõ tên hoặc gõ mã số
         // ----------------------------------------------------------------
         static int ReadPlace(string prompt)
         {
@@ -127,7 +122,7 @@ namespace CampusNavigator
             return dir.SortedIds[pos];
         }
 
-        // Mã đỉnh theo tên chính xác (dùng cho demo)
+        // Mã đỉnh theo tên chính xác 
         static int IdOf(string name)
         {
             return Array.IndexOf(g.Names, name);
@@ -154,7 +149,7 @@ namespace CampusNavigator
             CompareRoutes(s, t);
         }
 
-        // BFS (dùng Queue): đường ít chặng nhất. Tìm thấy thì đưa vào lịch sử (Push).
+        // BFS đường ít chặng nhất và nếu tìm thấy thì đưa vào lịch sử
         static void ShowBfsRoute(int s, int t)
         {
             var par = new int[g.N];
@@ -172,7 +167,7 @@ namespace CampusNavigator
             history.Push(g.Names[s] + " -> " + g.Names[t] + " (BFS, " + (path.Count - 1) + " chặng)");
         }
 
-        // So sánh BFS với hai bản DFS (đệ quy và dùng Stack)
+        // So sánh BFS với hai bản DFS 
         static void CompareRoutes(int s, int t)
         {
             ShowBfsRoute(s, t);
@@ -232,7 +227,7 @@ namespace CampusNavigator
             Console.WriteLine("  Tìm nhị phân: " + (b == -1 ? "không thấy" : "mã " + dir.SortedIds[b] + " - " + dir.SortedNames[b]));
         }
 
-        // Nút "Quay lại": Pop lần tìm gần nhất ra khỏi lịch sử
+        // Nút Quay lại thì Pop lần tìm gần nhất ra khỏi lịch sử
         static void GoBack()
         {
             string? last = history.Back();
@@ -247,7 +242,6 @@ namespace CampusNavigator
                 Console.WriteLine("  " + i + "  " + g.Names[i] + "  (nối với " + g.Adj[i].Count + " địa điểm)");
         }
 
-        // Demo 3 phút theo yêu cầu của thầy: dữ liệu chuẩn + một trường hợp biên
         static void QuickDemo()
         {
             int cong = IdOf("Cổng chính"), ktx = IdOf("Ký túc xá"), nhaThiDau = IdOf("Nhà thi đấu");
