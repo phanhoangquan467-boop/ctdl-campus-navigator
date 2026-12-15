@@ -4,17 +4,17 @@ using System.IO;
 
 namespace CampusNavigator
 {
-    // Dữ liệu thô đọc từ file bản đồ (định dạng file: xem README)
+    
     class MapData
     {
         public int N;                              // số địa điểm
         public string[] Names = new string[0];     // Names[i] = tên địa điểm có mã i
         public int[] EdgeU = new int[0];           // cạnh thứ k nối EdgeU[k] với EdgeV[k]
         public int[] EdgeV = new int[0];
-        public int[] EdgeW = new int[0];           // khoảng cách (mét) của cạnh thứ k
+        public int[] EdgeW = new int[0];           // khoảng cách tính bằng mét của cạnh thứ k
     }
 
-    // PHẦN CHUNG của cả nhóm (do nhóm trưởng viết sẵn): đọc file bản đồ
+   
     static class MapLoader
     {
         public static MapData Load(string path)
@@ -22,7 +22,7 @@ namespace CampusNavigator
             if (!File.Exists(path))
                 throw new FileNotFoundException("Không tìm thấy file bản đồ: " + path);
 
-            // Bỏ dòng trống và dòng ghi chú (bắt đầu bằng #)
+            
             var lines = new List<string>();
             foreach (string raw in File.ReadAllLines(path))
             {
@@ -47,7 +47,7 @@ namespace CampusNavigator
             map.EdgeV = new int[m];
             map.EdgeW = new int[m];
 
-            // n dòng địa điểm: "mã tên"
+            // n dòng địa điểm
             for (int i = 0; i < n; i++)
             {
                 string line = lines[1 + i];
@@ -60,7 +60,7 @@ namespace CampusNavigator
             for (int i = 0; i < n; i++)
                 if (map.Names[i] == null) throw new FormatException("Thiếu địa điểm có mã " + i);
 
-            // m dòng đường đi: "u v khoảng_cách"
+            // m dòng đường đi
             for (int k = 0; k < m; k++)
             {
                 string[] p = lines[1 + n + k].Split(sep, StringSplitOptions.RemoveEmptyEntries);
