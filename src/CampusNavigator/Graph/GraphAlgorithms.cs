@@ -3,23 +3,21 @@ using System.Collections.Generic;
 
 namespace CampusNavigator
 {
-    // PHẦN CỦA: Trinh Nguyễn (Buổi 6 + Buổi 3)
-    // Cách viết bám sát slide Buổi 6: g là danh sách kề List<int>[], đỉnh đánh số 0..n-1.
-    // Gọi hàm: GraphAlgorithms.BFS(graph.Adj, s, par)  (graph.Adj chính là "g" trong slide)
+    
+    // Gọi hàm: GraphAlgorithms.BFS(graph.Adj, s, par)  
     static class GraphAlgorithms
     {
         // ------------------------------------------------------------------
-        // 1) BFS - slide "Cài đặt BFS" + "BFS: đường đi ít cạnh nhất"
-        //    Trả về dist: dist[v] = số cạnh ít nhất từ s đến v (-1 nếu không tới được).
-        //    Đồng thời điền par: par[v] = đỉnh đứng trước v trên đường đi (par[s] = -1).
+        //    Trả về dist[v] = số cạnh ít nhất từ s đến v và là -1 nếu không tới được.
+        //    Đồng thời par[v] = đỉnh đứng trước v trên đường đi và par[s] = -1.
         //    Người gọi đã khai báo par và điền -1 sẵn.
         // ------------------------------------------------------------------
         public static int[] BFS(List<int>[] g, int s, int[] par)
         {
             var dist = new int[g.Length];
-            Array.Fill(dist, -1); // dist[v] = -1 nghĩa là chưa thăm
+            Array.Fill(dist, -1); // dist[v] = -1 chưa thăm
 
-            var q = new Queue<int>(); // Hàng đợi FIFO (Buổi 3)
+            var q = new Queue<int>(); 
             dist[s] = 0;
             q.Enqueue(s);
 
@@ -40,15 +38,12 @@ namespace CampusNavigator
         }
 
         // ------------------------------------------------------------------
-        // 2) Dựng đường đi s -> t từ mảng par - slide "BFS: đường đi ít cạnh nhất"
         //    Trả về danh sách các đỉnh từ s đến t. Nếu KHÔNG có đường đi thì trả về danh sách rỗng.
-        //    Gợi ý: lần ngược từ t về s theo par, rồi path.Reverse().
-        //    Chú ý: nếu t không tới được từ s thì lần ngược sẽ không kết thúc ở s.
         // ------------------------------------------------------------------
         public static List<int> DuongDi(int[] par, int s, int t)
         {
             var path = new List<int>();
-            // Nếu đích t không phải là s và không có cha (chưa được thăm từ s)
+            // Nếu đích t không phải là s và không có cha 
             if (s != t && par[t] == -1)
                 return path;
 
@@ -62,16 +57,15 @@ namespace CampusNavigator
             if (path.Count == 0 || path[path.Count - 1] != s)
                 return new List<int>();
 
-            path.Reverse(); // Đảo ngược để được thứ tự s -> ... -> t
+            path.Reverse(); // Đảo ngược 
             return path;
 
            
         }
 
         // ------------------------------------------------------------------
-        // 3) DFS đệ quy - slide "Cài đặt DFS" (thêm par để dựng được đường đi)
-        //    Khi thăm v từ u lần đầu: par[v] = u.
-        //    Người gọi khai báo daTham (false hết) và par (điền -1).
+        //    Khi thăm v từ u lần đầu par[v] = u
+        //    Người gọi khai báo daTham 
         // ------------------------------------------------------------------
             public static void DFS(List<int>[] g, int u, bool[] daTham, int[] par)
         {
@@ -89,14 +83,13 @@ namespace CampusNavigator
         }
 
         // ------------------------------------------------------------------
-        // 4) DFS LẶP dùng Stack<int> (Buổi 3) - không bị tràn ngăn xếp khi đồ thị rất sâu
-        //    (slide cảnh báo: đồ thị 100 000 đỉnh có thể làm DFS đệ quy tràn ngăn xếp)
-        //    Gợi ý: push s; khi Pop được u mà chưa thăm thì đánh dấu thăm,
-        //    rồi với mỗi v kề u chưa thăm: par[v] = u; Push(v).
+
+        //    push s, khi Pop được u mà chưa thăm thì đánh dấu thăm
+        //    rồi với mỗi v kề u chưa thăm thì par[v] = u; Push(v)
         // ------------------------------------------------------------------
         public static void DFSLap(List<int>[] g, int s, bool[] daTham, int[] par)
         {
-            var st = new Stack<int>(); // Ngăn xếp LIFO (Buổi 3)
+            var st = new Stack<int>(); 
             st.Push(s);
 
             while (st.Count > 0)
@@ -122,8 +115,7 @@ namespace CampusNavigator
         }
 
         // ------------------------------------------------------------------
-        // 5) Đếm thành phần liên thông - slide "Đếm thành phần liên thông"
-        //    Bản đồ mẫu có 2 thành phần: khu chính và cặp (Nhà thi đấu, Sân bóng).
+        //    Bản đồ mẫu có 2 thành phần là khu chính và cặp 
         // ------------------------------------------------------------------
         public static int DemThanhPhan(List<int>[] g)
         {
@@ -138,7 +130,7 @@ namespace CampusNavigator
                 if (!daTham[u])
                 {
                     dem++;
-                    // Có thể gọi DFS hoặc DFSLap đều được
+                    // gọi DFS hoặc DFSLap 
                     DFSLap(g, u, daTham, par);
                 }
             }
