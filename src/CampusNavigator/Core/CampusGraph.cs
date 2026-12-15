@@ -37,7 +37,7 @@ namespace CampusNavigator
             Adj[v].Add(u); Weight[v].Add(w);
         }
 
-        // Khoảng cách của cạnh (u, v) và trả về -1 nếu không có cạnh. Thời gian O(bậc của u).
+        // Khoảng cách của cạnh (u, v) và trả về -1 nếu không có cạnh
         public int EdgeWeight(int u, int v)
         {
             for (int k = 0; k < Adj[u].Count; k++)
