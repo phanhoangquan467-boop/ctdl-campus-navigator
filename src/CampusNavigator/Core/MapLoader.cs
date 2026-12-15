@@ -7,7 +7,7 @@ namespace CampusNavigator
     
     class MapData
     {
-        public int N;                              // số địa điểm
+        public int N;                              // số địa điểm tìm
         public string[] Names = new string[0];     // Names[i] = tên địa điểm có mã i
         public int[] EdgeU = new int[0];           // cạnh thứ k nối EdgeU[k] với EdgeV[k]
         public int[] EdgeV = new int[0];
