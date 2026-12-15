@@ -35,7 +35,7 @@ ctdl-campus-navigator/
 ├── README.md
 ├── CampusNavigator.sln
 ├── data/map.txt                      # dữ liệu bản đồ mẫu
-├── docs/ai-log/                      # nhật ký trao đổi quan trọng với AI (xem mục 10)
+├──                  
 └── src/CampusNavigator/
     ├── Program.cs                    # menu và demo (Quân)
     ├── Core/                         # MapLoader (đọc file), CampusGraph (danh sách kề) (Trinh)
