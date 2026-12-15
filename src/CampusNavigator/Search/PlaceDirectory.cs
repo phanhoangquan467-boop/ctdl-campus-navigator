@@ -2,9 +2,7 @@ using System;
 
 namespace CampusNavigator
 {
-    // PHẦN CHUNG của cả nhóm: danh sách tên địa điểm ĐÃ SẮP XẾP để dùng tìm nhị phân.
-    // Giống "Bài 3" Buổi 4: khóa (tên) đi kèm dữ liệu (mã đỉnh).
-    // SortedNames[i] là tên, SortedIds[i] là mã đỉnh tương ứng.
+    // SortedNames[i] là tên, SortedIds[i] là mã đỉnh tương ứng
     class PlaceDirectory
     {
         public string[] SortedNames;
@@ -20,7 +18,7 @@ namespace CampusNavigator
                 SortedNames[i] = names[i];
                 SortedIds[i] = i;
             }
-            // Sắp xếp theo ĐÚNG kiểu so sánh mà PlaceSearch.Compare dùng (không phân biệt hoa thường)
+            // Sắp xếp theo đúng kiểu so sánh mà PlaceSearch.Compare dùng 
             Array.Sort(SortedNames, SortedIds, StringComparer.OrdinalIgnoreCase);
         }
     }
