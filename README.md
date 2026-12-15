@@ -146,7 +146,6 @@ Lịch sử đóng góp của từng người xem ở tab **Commits** của repo
 
 Nhóm đã sử dụng **Claude** và **Gemini** để hỗ trợ học tập, dựng khung dự án, rà soát mã nguồn, soạn thảo báo cáo và kịch bản thuyết trình. Nhóm đã kiểm chứng bằng cách tự biên dịch và chạy bộ 22 test case, chạy demo và thực nghiệm trên máy của nhóm, chạy tay các thuật toán, đối chiếu với slide bài giảng của thầy và đọc chéo mã nguồn giữa các thành viên. Nhóm chịu trách nhiệm về tính đúng đắn của toàn bộ báo cáo, mã nguồn và kết quả kiểm thử.
 
-Các trao đổi quan trọng với AI được lưu trong thư mục [`docs/ai-log/`](docs/ai-log/) để giảng viên kiểm tra khi cần.
 
 ## 11. Tài liệu tham khảo
 
