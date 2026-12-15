@@ -4,8 +4,7 @@ using System.Diagnostics;
 
 namespace CampusNavigator
 {
-    // PHẦN CỦA: Tấn Phát - thực nghiệm đo thời gian (kết quả đưa vào báo cáo mục 7, 8)
-    // Chạy bằng menu số 9 hoặc:  dotnet run -- exp
+    // Chạy dotnet run -- exp
     static class Experiments
     {
         public static void RunAll(CampusGraph g)
@@ -15,7 +14,7 @@ namespace CampusNavigator
             ThucNghiemDoThi();
         }
 
-        // Thực nghiệm đo thời gian tìm kiếm tuần tự và nhị phân trên mảng tên địa điểm lớn.
+        // Thực nghiệm đo thời gian tìm kiếm tuần tự và nhị phân trên mảng tên địa điểm lớn
         static void ThucNghiemTimKiem()
         {
             // Các kích thước mảng cần thử nghiệm
@@ -45,8 +44,7 @@ namespace CampusNavigator
                     keys[i] = names[randomIndex];
                 }
 
-                // Mảng riêng cho tìm kiếm lính canh: có thêm 1 ô cuối để đặt lính canh
-                // (làm trước khi bấm giờ để thời gian sao chép không bị tính vào kết quả)
+                // Mảng riêng cho tìm kiếm lính canh sẽ có thêm 1 ô cuối để đặt lính canh
                 string[] m = new string[n + 1];
                 Array.Copy(names, m, n);
 
